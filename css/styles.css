@@ -1,0 +1,42 @@
+/* ============================================================================
+   VELOCITY CREW BIKER COMMUNITY - CUSTOM STYLESHEET
+   Clean, modular styles complementing Tailwind CSS utility classes.
+   ============================================================================ */
+
+/* Custom Dark Racing Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0c0d12;
+}
+::-webkit-scrollbar-thumb {
+  background: #f97316;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ea580c;
+}
+
+/* Carbon Fiber Background Texture */
+.carbon-texture {
+  background:
+    linear-gradient(27deg, #12131a 5px, transparent 5px) 0 5px,
+    linear-gradient(207deg, #12131a 5px, transparent 5px) 10px 0px,
+    linear-gradient(27deg, #171822 5px, transparent 5px) 0px 10px,
+    linear-gradient(207deg, #171822 5px, transparent 5px) 10px 5px,
+    linear-gradient(90deg, #13141c 10px, transparent 10px),
+    linear-gradient(#0e0f16 25%, #151620 25%, #151620 50%, transparent 50%, transparent 75%, #1c1d29 75%);
+  background-color: #0b0c12;
+  background-size: 20px 20px;
+}
+
+/* Neon Orange Text Glow */
+.glow-text-orange {
+  text-shadow: 0 0 14px rgba(249, 115, 22, 0.6);
+}
+
+/* Smooth Carousel Image Fade */
+.carousel-img {
+  transition: opacity 0.25s ease, transform 0.5s ease;
+}

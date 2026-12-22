@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velocity Crew</title>
+
+  <!-- Logo in browser -->
+  <link rel="icon" type="image/png" href="assets/images/logo.webp">
+  <link rel="apple-touch-icon" href="assets/images/logo.webp">
+
+  <!-- Tailwind CSS v3.4 CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Font Awesome v6.5 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=Teko:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            asphalt: { 950: '#070709', 900: '#0c0d12', 850: '#111219', 800: '#161722', 700: '#1f2130', 600: '#2b2e42' },
+            flame: { 400: '#fb923c', 500: '#f97316', 600: '#ea580c', glow: '#ff5500' },
+            racing: { red: '#ef4444', crimson: '#dc2626', amber: '#f59e0b', gold: '#eab308' }
+          },
+          fontFamily: {
+            heading: ['"Bebas Neue"', 'sans-serif'],
+            race: ['"Teko"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif']
+          },
+          boxShadow: {
+            'glow-orange': '0 0 25px rgba(249, 115, 22, 0.45)',
+            'glow-red': '0 0 25px rgba(239, 68, 68, 0.45)',
+            'glow-cyan': '0 0 25px rgba(6, 182, 212, 0.35)'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-asphalt-950 text-gray-200 font-body antialiased selection:bg-flame-500 selection:text-white">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="w-full bg-asphalt-900 border-b border-flame-500/30 text-white text-xs py-2 px-3 sm:px-4 z-40 relative">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-4">
+      <div class="flex items-center gap-2 font-medium text-center sm:text-left">
+        <span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span
+          class="bg-flame-500/20 text-flame-400 border border-flame-500/30 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider">NEXT
+          SUNDAY RIDE</span>
+        <span class="text-[11px] sm:text-xs text-gray-300">STAGING: FUN MALL @ 05:30 AM | FLAG-OFF: 05:45 AM</span>
+      </div>
+      <div class="flex items-center gap-3 text-[11px]">
+        <span class="hidden md:inline-flex items-center gap-1.5 text-gray-400">
+          <i class="fa-solid fa-shield-halved text-flame-400"></i> Full Riding Gear Mandatory
+        </span>
+        <!-- <button id="topQuickMsgBtn"
+          class="bg-flame-500 hover:bg-flame-600 text-white px-2.5 py-0.5 rounded font-bold transition flex items-center gap-1">
+          <i class="fa-brands fa-whatsapp"></i> Quick Msg to Admin
+        </button> -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION HEADER -->
+  <!-- MAIN NAVIGATION HEADER (CLEAN SINGLE-LINE LAPTOP & MOBILE LAYOUT) -->
+  <header id="mainHeader"
+    class="sticky top-0 z-50 transition-all duration-300 bg-asphalt-900/95 backdrop-blur-md border-b border-asphalt-700/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+
+        <!-- Brand Logo (flex-shrink-0 + whitespace-nowrap prevents squishing or wrapping) -->
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group flex-shrink-0">
+          <img src="assets/images/logo.webp" alt="Velocity Crew Logo"
+            class="w-12 h-12 sm:w-12 sm:h-12 flex-shrink-0 rounded-xl object-cover bg-asphalt-950/60 p-0.5 border border-flame-500/40 shadow-glow-orange group-hover:scale-105 transition transform">
+          <div class="leading-none">
+            <span
+              class="font-heading text-2xl sm:text-3xl tracking-wider text-white group-hover:text-flame-400 transition whitespace-nowrap block">
+              VELOCITY CREW
+            </span>
+            <p class="text-[9px] tracking-[0.2em] text-gray-400 font-semibold uppercase whitespace-nowrap mt-0.5">
+              Biker Community
+            </p>
+          </div>
+        </a>
+
+        <!-- Streamlined Desktop Navigation (8 clean links, no wrapping) -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium whitespace-nowrap">
+          <a href="#home" class="text-white hover:text-flame-400 transition">Home</a>
+          <a href="#about" class="text-gray-300 hover:text-flame-400 transition">About</a>
+          <a href="#rides" class="text-gray-300 hover:text-flame-400 transition">Rides</a>
+          <a href="#team" class="text-gray-300 hover:text-flame-400 transition">Team</a>
+          <a href="#rules" class="text-gray-300 hover:text-flame-400 transition">Safety</a>
+          <a href="#gallery" class="text-gray-300 hover:text-flame-400 transition">Gallery</a>
+          <a href="#merch" class="text-gray-300 hover:text-flame-400 transition">Merch</a>
+          <a href="#sponsors" class="text-gray-300 hover:text-flame-400 transition">Sponsors</a>
+          <a href="#contact" class="text-gray-300 hover:text-flame-400 transition">Contact</a>
+        </nav>
+
+        <!-- Desktop Right Actions (Join CTA + Admin Login only) -->
+        <div class="hidden lg:flex items-center gap-3 flex-shrink-0">
+          <a href="#screening"
+            class="px-4 py-2 rounded-lg bg-gradient-to-r from-flame-500 to-racing-crimson hover:from-flame-600 hover:to-racing-red text-white text-xs font-bold uppercase tracking-wider shadow-glow-orange whitespace-nowrap transition">
+            Join Crew
+          </a>
+          <button id="toggleAdminBtn" title="Admin Portal" aria-label="Admin Portal"
+            class="w-9 h-9 rounded-lg bg-asphalt-800/70 hover:bg-asphalt-700 text-gray-300 border border-asphalt-700/80 text-xs flex items-center justify-center transition">
+            <i class="fa-solid fa-lock text-flame-400" id="adminLockIcon"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Header Actions (Icon-Only Admin Lock + Hamburger) -->
+        <div class="flex items-center gap-2 lg:hidden flex-shrink-0">
+          <button id="mobileHeaderAdminBtn" title="Admin Portal" aria-label="Admin Portal"
+            class="w-9 h-9 rounded-lg bg-asphalt-800/70 hover:bg-asphalt-700 text-gray-300 border border-asphalt-700/80 text-xs flex items-center justify-center transition">
+            <i class="fa-solid fa-lock text-flame-400" id="mobileAdminLockIcon"></i>
+          </button>
+          <button id="mobileMenuBtn" aria-label="Toggle navigation menu"
+            class="p-2 rounded-lg bg-asphalt-800 text-gray-200 hover:text-flame-400 border border-asphalt-700">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-asphalt-900 border-b border-asphalt-700 px-4 pt-3 pb-6 space-y-2">
+      <div class="grid grid-cols-2 gap-2 text-sm font-medium pt-2">
+        <a href="#home" class="mobile-nav-link px-3 py-2 rounded-md bg-asphalt-800 text-white"><i
+            class="fa-solid fa-house mr-2 text-flame-500"></i>Home</a>
+        <a href="#about" class="mobile-nav-link px-3 py-2 rounded-md bg-asphalt-800 text-gray-300"><i
+            class="fa-solid fa-users mr-2 text-flame-500"></i>About</a>
+        <a href="#rides" class="mobile-nav-link px-3 py-2 rounded-md bg-asphalt-800 text-gray-300"><i
+            class="fa-solid fa-route mr-2 text-flame-500"></i>Rides</a>
+        <a href="#team" class="mobile-nav-link px-3 py-2 rounded-md bg-asphalt-800 text-gray-300"><i
+            class="fa-solid fa-user-shield mr-2 text-flame-500"></i>Team</a>
+        <a href="#screening"
+          class="mobile-nav-link px-3 py-2 rounded-md bg-flame-950/60 text-flame-400 border border-flame-500/30 font-bold"><i
+            class="fa-solid fa-clipboard-check mr-2"></i>Join Crew</a>
+        <a href="#rules" class="mobile-nav-link px-3 py-2 rounded-md bg-asphalt-800 text-gray-300"><i
+            class="fa-solid fa-triangle-exclamation mr-2 text-flame-500"></i>Safety</a>
+        <a href="#gallery" class="mobile-nav-link px-3 py-2 rounded-md bg-asphalt-800 text-gray-300"><i
+            class="fa-solid fa-images mr-2 text-flame-500"></i>Gallery</a>
+        <a href="#merch" class="mobile-nav-link px-3 py-2 rounded-md bg-asphalt-800 text-gray-300"><i
+            class="fa-solid fa-shirt mr-2 text-flame-500"></i>Merch</a>
+        <a href="#sponsors" class="mobile-nav-link px-3 py-2 rounded-md bg-asphalt-800 text-gray-300"><i
+            class="fa-solid fa-handshake mr-2 text-flame-500"></i>Sponsors</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-md bg-asphalt-800 text-gray-300"><i
+            class="fa-solid fa-envelope mr-2 text-flame-500"></i>Contact</a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section id="home" class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-asphalt-950">
+    <div class="absolute inset-0 z-0">
+      <img src="assets/images/hero-main.jpg" alt="Velocity Crew Superbikes"
+        class="w-full h-full object-cover object-center filter brightness-60 contrast-110 scale-105">
+      <div class="absolute inset-0 bg-gradient-to-t from-asphalt-950 via-asphalt-950/80 to-asphalt-900/60"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 text-center">
+      <div
+        class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-asphalt-900/90 border border-flame-500/40 text-flame-400 text-xs uppercase tracking-widest font-semibold mb-6 shadow-glow-orange">
+        <span class="w-2 h-2 rounded-full bg-flame-500 animate-ping"></span>
+        <span>VELOCITY CREW BIKER COMMUNITY</span>
+        <span class="text-gray-400">|</span>
+        <span class="text-gray-300 font-mono">EST. 2025</span>
+      </div>
+
+      <h1
+        class="font-heading text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-wider text-white uppercase leading-none drop-shadow-2xl">
+        RIDE AS ONE. <br class="hidden sm:inline">
+        <span
+          class="text-transparent bg-clip-text bg-gradient-to-r from-flame-400 via-racing-gold to-racing-red glow-text-orange">
+          CONQUER THE HORIZON.
+        </span>
+      </h1>
+
+      <p class="max-w-3xl mx-auto mt-6 text-base sm:text-lg md:text-xl text-gray-300 leading-relaxed font-light">
+        A premier fraternity of passionate riders, road captains, and motorcycle enthusiasts. Bound by brotherhood,
+        governed by strict safety discipline, and fueled by pure adrenaline.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a href="#screening"
+          class="px-8 py-4 rounded-xl bg-gradient-to-r from-flame-500 to-racing-crimson hover:from-flame-600 hover:to-racing-red text-white font-heading text-2xl tracking-wider uppercase shadow-glow-orange transition transform hover:-translate-y-0.5 flex items-center gap-3">
+          <i class="fa-solid fa-motorcycle text-xl"></i>
+          <span>Join Velocity Crew</span>
+        </a>
+        <!-- <button id="heroQuickMsgBtn"
+          class="px-6 py-4 rounded-xl bg-asphalt-900/90 hover:bg-emerald-950 text-emerald-400 border border-emerald-500/50 font-bold text-sm tracking-wide transition flex items-center gap-2.5 shadow-lg">
+          <i class="fa-brands fa-whatsapp text-2xl text-emerald-400"></i>
+          <div class="text-left leading-tight">
+            <span class="text-[10px] text-gray-400 block uppercase font-mono">Have a Question?</span>
+            <span>Quick Msg to Admin</span>
+          </div>
+        </button> -->
+        <a href="#rides"
+          class="px-6 py-4 rounded-xl bg-asphalt-800/80 hover:bg-asphalt-700 text-gray-200 border border-asphalt-600 font-semibold text-sm tracking-wide transition flex items-center gap-2">
+          <i class="fa-solid fa-flag-checkered text-flame-400"></i>
+          <span>Upcoming Rides & Calendar</span>
+        </a>
+      </div>
+
+      <!-- Digital Tachometer (3 Engine Sound Profiles) -->
+      <div
+        class="mt-12 max-w-xl mx-auto bg-asphalt-900/90 border border-asphalt-700/80 rounded-2xl p-4 sm:p-5 backdrop-blur-md shadow-2xl">
+        <div class="flex items-center justify-between text-xs text-gray-400 font-mono mb-2">
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-gauge-high text-flame-500"></i> DIGITAL
+            TACHOMETER</span>
+          <span id="rpmDisplay" class="text-flame-400 font-bold text-sm">1,200 RPM (IDLE)</span>
+        </div>
+        <div class="w-full bg-asphalt-950 h-3 rounded-full overflow-hidden p-0.5 border border-asphalt-700 mb-3">
+          <div id="rpmBar"
+            class="h-full bg-gradient-to-r from-emerald-500 via-amber-400 to-racing-red rounded-full transition-all duration-300"
+            style="width: 15%;"></div>
+        </div>
+        <div class="pt-1 pb-3 border-b border-asphalt-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-gray-400 font-semibold text-[11px] uppercase tracking-wider">Engine Profile:</span>
+          <div class="flex items-center gap-1.5" id="soundProfileSelector">
+            <button
+              class="sound-tab-btn active px-2.5 py-1 rounded-md bg-flame-500 text-white font-bold text-[10px] transition"
+              data-sound="inline4">Inline-4 Superbike</button>
+            <button
+              class="sound-tab-btn px-2.5 py-1 rounded-md bg-asphalt-800 text-gray-300 hover:text-white font-medium text-[10px] transition"
+              data-sound="vtwin">V-Twin Cruiser</button>
+            <button
+              class="sound-tab-btn px-2.5 py-1 rounded-md bg-asphalt-800 text-gray-300 hover:text-white font-medium text-[10px] transition"
+              data-sound="thumper">Single Thumper</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between mt-3 gap-2">
+          <div class="flex items-center gap-2 text-left">
+            <div
+              class="w-8 h-8 rounded-full bg-flame-500/20 text-flame-400 flex items-center justify-center text-xs flex-shrink-0">
+              <i class="fa-solid fa-headphones"></i>
+            </div>
+            <div>
+              <p id="soundProfileName" class="text-xs font-semibold text-white">Kawasaki ZX-10R 14,000 RPM Note</p>
+              <p class="text-[10px] text-gray-400">Web Audio API synthesized exhaust</p>
+            </div>
+          </div>
+          <button id="tachometerRevBtn"
+            class="px-4 py-2 bg-gradient-to-r from-flame-500 to-racing-red text-white rounded-lg text-xs font-bold uppercase tracking-wider transition active:scale-95 flex items-center gap-1.5 shadow-glow-orange flex-shrink-0">
+            <i class="fa-solid fa-bolt"></i> Rev Up Engine
+          </button>
+        </div>
+      </div>
+
+      <!-- Metrics -->
+      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto pt-8 border-t border-asphalt-800/80">
+        <div class="bg-asphalt-900/60 border border-asphalt-800 rounded-xl p-4 text-center">
+          <div class="font-heading text-4xl sm:text-5xl text-flame-400">320+</div>
+          <div class="text-xs font-medium text-gray-400 uppercase tracking-wider mt-1">Registered Riders</div>
+        </div>
+        <div class="bg-asphalt-900/60 border border-asphalt-800 rounded-xl p-4 text-center">
+          <div class="font-heading text-4xl sm:text-5xl text-white">85,000+</div>
+          <div class="text-xs font-medium text-gray-400 uppercase tracking-wider mt-1">KM Logged on Asphalt</div>
+        </div>
+        <div class="bg-asphalt-900/60 border border-asphalt-800 rounded-xl p-4 text-center">
+          <div class="font-heading text-4xl sm:text-5xl text-flame-400">68+</div>
+          <div class="text-xs font-medium text-gray-400 uppercase tracking-wider mt-1">Expeditions & Tours</div>
+        </div>
+        <div class="bg-asphalt-900/60 border border-asphalt-800 rounded-xl p-4 text-center">
+          <div class="font-heading text-4xl sm:text-5xl text-emerald-400">100%</div>
+          <div class="text-xs font-medium text-gray-400 uppercase tracking-wider mt-1">Formation Discipline</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT SECTION -->
+  <section id="about" class="py-20 lg:py-28 bg-asphalt-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-flame-500 font-race text-2xl uppercase tracking-widest font-semibold">WHO WE ARE</span>
+        <h2 class="font-heading text-4xl sm:text-6xl text-white tracking-wide mt-1">BORN FROM PASSION. BUILT ON
+          BROTHERHOOD.</h2>
+        <div class="w-24 h-1 bg-flame-500 mx-auto mt-3 rounded-full"></div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-2xl overflow-hidden border border-asphalt-700 shadow-2xl group">
+            <img src="assets/images/group-main.jpg" alt="Velocity Crew Staggered Formation"
+              class="w-full h-auto object-cover group-hover:scale-105 transition duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-asphalt-950/90 via-transparent to-transparent"></div>
+            <div
+              class="absolute bottom-4 left-4 right-4 bg-asphalt-900/90 backdrop-blur-md p-4 rounded-xl border border-asphalt-700/80 flex items-center justify-between">
+              <div>
+                <span class="text-xs font-mono text-flame-400 uppercase font-bold tracking-wider">CREW FORMATION
+                  PROTOCOL</span>
+                <p class="text-sm font-semibold text-white mt-0.5">Staggered Formation &bull; Lead Captain to Sweeper
+                </p>
+              </div>
+              <span
+                class="px-2.5 py-1 bg-flame-500/20 text-flame-400 border border-flame-500/30 text-xs font-bold rounded">Safety
+                First</span>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-6 space-y-6">
+          <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+            Founded by <strong class="text-white">Syed Anas</strong> (Founder & Group Leader) and managed alongside
+            <strong class="text-white">Bharat Mandhiyani</strong> (Group Admin & Tour Manager), Velocity Crew unites
+            riders across sportbikes, naked machines, cruisers, and adventure tourers.
+          </p>
+          <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+            Our trained road captains manage pace, cornering angles, and safe distances. When you ride with Velocity
+            Crew, you ride protected.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-xl bg-asphalt-800/60 border border-asphalt-700/60">
+              <div
+                class="w-10 h-10 rounded-lg bg-flame-500/10 text-flame-400 flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <h3 class="text-white font-bold text-base">Uncompromising Safety</h3>
+              <p class="text-xs text-gray-400 mt-1">Full gear mandatory on every ride. Zero tolerance for alcohol or
+                rash overtaking.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-asphalt-800/60 border border-asphalt-700/60">
+              <div
+                class="w-10 h-10 rounded-lg bg-flame-500/10 text-flame-400 flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-handshake"></i>
+              </div>
+              <h3 class="text-white font-bold text-base">Brotherhood & Equality</h3>
+              <p class="text-xs text-gray-400 mt-1">From a 250cc machine to a 1000cc superbike, every rider shares equal
+                respect.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. UPCOMING RIDES -->
+  <section id="rides" class="py-20 lg:py-28 bg-asphalt-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="text-flame-500 font-race text-2xl uppercase tracking-widest font-semibold">ON THE CALENDAR</span>
+          <h2 class="font-heading text-4xl sm:text-6xl text-white tracking-wide mt-1">UPCOMING CREW RIDES</h2>
+          <div class="w-20 h-1 bg-flame-500 mt-2 rounded-full"></div>
+          <p class="text-gray-400 text-sm mt-3 max-w-xl">Confirm your attendance directly on the website to update the
+            live rider count.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            class="ride-filter-btn active px-4 py-2 rounded-lg bg-flame-500 text-white font-semibold text-xs transition"
+            data-filter="all">All Rides</button>
+          <button
+            class="ride-filter-btn px-4 py-2 rounded-lg bg-asphalt-800 hover:bg-asphalt-700 text-gray-300 font-semibold text-xs transition"
+            data-filter="Sunday Ride">Sunday Rides</button>
+          <button
+            class="ride-filter-btn px-4 py-2 rounded-lg bg-asphalt-800 hover:bg-asphalt-700 text-gray-300 font-semibold text-xs transition"
+            data-filter="Breakfast Run">Breakfast Cruise</button>
+          <button
+            class="ride-filter-btn px-4 py-2 rounded-lg bg-asphalt-800 hover:bg-asphalt-700 text-gray-300 font-semibold text-xs transition"
+            data-filter="Expedition">Expeditions</button>
+        </div>
+      </div>
+
+      <div id="upcomingRidesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- <div
+        class="mt-8 flex flex-wrap items-center justify-between gap-2 p-4 rounded-xl bg-asphalt-900 border border-asphalt-800 text-xs text-gray-400">
+        <span class="flex items-center gap-2"><i class="fa-solid fa-lock text-flame-400"></i> Admins can publish new
+          rides to the website & WhatsApp Group simultaneously.</span>
+        <button id="quickEditRidesBtn"
+          class="text-flame-400 hover:text-flame-300 font-bold underline cursor-pointer">Admin Login & Post Ride
+          &rarr;</button>
+      </div> -->
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE RIDE CALENDAR (WEBSITE CONFIRMATION COUNT ONLY) -->
+  <section id="calendar" class="py-20 bg-asphalt-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-flame-500 font-race text-2xl uppercase tracking-widest font-semibold">SCHEDULE &
+          ITINERARIES</span>
+        <h2 class="font-heading text-4xl sm:text-6xl text-white tracking-wide mt-1">CREW RIDE CALENDAR</h2>
+        <div class="w-24 h-1 bg-flame-500 mx-auto mt-2 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 bg-asphalt-950 p-6 rounded-2xl border border-asphalt-800 shadow-xl">
+          <div class="flex items-center justify-between mb-6 pb-4 border-b border-asphalt-800">
+            <div>
+              <h3 id="calendarMonthTitle" class="text-xl font-heading text-white tracking-wider">NOVEMBER 2026</h3>
+              <p class="text-xs text-gray-400">Click any marked date to inspect the ride brief &amp; confirm attendance
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="prevMonthBtn" type="button" aria-label="Previous Month"
+                class="p-2 rounded-lg bg-asphalt-800 hover:bg-asphalt-700 text-gray-300 text-xs transition">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button id="nextMonthBtn" type="button" aria-label="Next Month"
+                class="p-2 rounded-lg bg-asphalt-800 hover:bg-asphalt-700 text-gray-300 text-xs transition">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-7 gap-1 text-center font-bold text-xs text-gray-400 mb-2 uppercase tracking-wider">
+            <span
+              class="text-flame-400">Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1 text-sm"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-asphalt-950 p-6 rounded-2xl border border-flame-500/40 shadow-glow-orange">
+          <div class="flex items-center justify-between pb-3 border-b border-asphalt-800">
+            <span class="text-xs font-mono text-flame-400 uppercase font-bold tracking-wider">RIDE ITINERARY
+              BRIEF</span>
+            <span id="selectedRideBadge"
+              class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Confirmed
+              Count</span>
+          </div>
+          <div id="selectedRideContent" class="mt-4 space-y-4"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. RIDE HISTORY -->
+  <section id="history" class="py-20 lg:py-28 bg-asphalt-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="text-flame-500 font-race text-2xl uppercase tracking-widest font-semibold">MILESTONES &
+            MEMORIES</span>
+          <h2 class="font-heading text-4xl sm:text-6xl text-white tracking-wide mt-1">RIDE HISTORY & ARCHIVES</h2>
+          <div class="w-20 h-1 bg-flame-500 mt-2 rounded-full"></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 p-1 bg-asphalt-900 rounded-xl border border-asphalt-800">
+          <button
+            class="history-tab-btn active px-4 py-2 rounded-lg bg-flame-500 text-white font-semibold text-xs transition"
+            data-history="sunday">Sunday Rides</button>
+          <button
+            class="history-tab-btn px-4 py-2 rounded-lg text-gray-300 hover:text-white font-semibold text-xs transition"
+            data-history="1month">Last 1 Month</button>
+          <button
+            class="history-tab-btn px-4 py-2 rounded-lg text-gray-300 hover:text-white font-semibold text-xs transition"
+            data-history="3months">Last 3 Months</button>
+        </div>
+      </div>
+      <div id="historyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- 6. MEET THE TEAM -->
+  <section id="team" class="py-20 lg:py-28 bg-asphalt-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-flame-500 font-race text-2xl uppercase tracking-widest font-semibold">LEADERSHIP &
+          CAPTAINS</span>
+        <h2 class="font-heading text-4xl sm:text-6xl text-white tracking-wide mt-1">MEET THE VELOCITY LEADERS</h2>
+        <div class="w-24 h-1 bg-flame-500 mx-auto mt-2 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+        <!-- Syed Anas -->
+        <div
+          class="bg-asphalt-950 rounded-2xl border-2 border-flame-500/50 p-6 sm:p-8 shadow-glow-orange flex flex-col sm:flex-row gap-6 items-center sm:items-start">
+          <div
+            class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border-2 border-flame-500 flex-shrink-0">
+            <img src="assets/images/anas-main.jpg" alt="Syed Anas" class="w-full h-full object-cover">
+            <span
+              class="absolute bottom-1 right-1 bg-black/80 text-flame-400 text-[10px] font-mono px-1.5 py-0.5 rounded font-bold">LEADER</span>
+          </div>
+          <div class="flex-1 text-center sm:text-left space-y-2.5">
+            <span
+              class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-flame-500/20 text-flame-400 border border-flame-500/40">FOUNDER
+              & GROUP LEADER</span>
+            <h3 class="font-heading text-3xl sm:text-4xl text-white tracking-wide">SYED ANAS</h3>
+            <p class="text-xs text-gray-300 font-mono"><span class="text-flame-400 font-bold">Machine:</span> Kawasaki
+              Ninja ZX-10R &bull; 60,000+ KM</p>
+            <p class="text-xs text-gray-400 italic">&ldquo;A ride isn&rsquo;t about top speed; it&rsquo;s about rhythm,
+              trust between mirrors, and bringing every brother home safe.&rdquo;</p>
+            <div class="pt-2 flex flex-wrap justify-center sm:justify-start gap-2.5">
+              <button onclick="openQuickMsgModalFor('anas')"
+                class="px-4 py-2 rounded-lg bg-flame-500/20 hover:bg-flame-500 text-flame-400 hover:text-white border border-flame-500/40 font-semibold text-xs flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-paper-plane"></i> Message Syed Anas
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bharat Mandhiyani -->
+        <div
+          class="bg-asphalt-950 rounded-2xl border-2 border-cyan-500/50 p-6 sm:p-8 shadow-glow-cyan flex flex-col sm:flex-row gap-6 items-center sm:items-start">
+          <div
+            class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border-2 border-cyan-500 flex-shrink-0">
+            <img src="assets/images/bharat-main.jpg" alt="Bharat Mandhiyani" class="w-full h-full object-cover">
+            <span
+              class="absolute bottom-1 right-1 bg-black/80 text-cyan-400 text-[10px] font-mono px-1.5 py-0.5 rounded font-bold">ADMIN</span>
+          </div>
+          <div class="flex-1 text-center sm:text-left space-y-2.5">
+            <span
+              class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">GROUP
+              ADMIN & TOUR MANAGER</span>
+            <h3 class="font-heading text-3xl sm:text-4xl text-white tracking-wide">BHARAT MANDHIYANI</h3>
+            <p class="text-xs text-gray-300 font-mono"><span class="text-cyan-400 font-bold">Machine:</span> BMW R 1250
+              GS &bull; Operations & Safety</p>
+            <p class="text-xs text-gray-400 italic">&ldquo;Every rider is verified for gear and license validity. We
+              ride together, and no one is left behind.&rdquo;</p>
+            <div class="pt-2 flex flex-wrap justify-center sm:justify-start gap-2.5">
+              <button onclick="openQuickMsgModalFor('bharat')"
+                class="px-4 py-2 rounded-lg bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/40 font-semibold text-xs flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-paper-plane"></i> Message Bharat
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Road Captains -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-asphalt-950 rounded-xl p-5 border border-asphalt-800">
+          <div
+            class="w-11 h-11 rounded-xl bg-flame-500/10 text-flame-400 flex items-center justify-center text-lg mb-3"><i
+              class="fa-solid fa-flag"></i></div>
+          <span class="text-[10px] font-mono text-flame-400 uppercase font-bold">ROAD CAPTAIN</span>
+          <h4 class="font-heading text-2xl text-white mt-1">KABIR "TORQUE" VERMA</h4>
+          <p class="text-xs text-gray-400 font-mono">Yamaha MT-09 &bull; Lead Pace Setter</p>
+        </div>
+        <div class="bg-asphalt-950 rounded-xl p-5 border border-asphalt-800">
+          <div
+            class="w-11 h-11 rounded-xl bg-flame-500/10 text-flame-400 flex items-center justify-center text-lg mb-3"><i
+              class="fa-solid fa-kit-medical"></i></div>
+          <span class="text-[10px] font-mono text-flame-400 uppercase font-bold">SAFETY & FIRST AID</span>
+          <h4 class="font-heading text-2xl text-white mt-1">RIYA "APEX" SEN</h4>
+          <p class="text-xs text-gray-400 font-mono">KTM 390 Adventure &bull; Med Marshal</p>
+        </div>
+        <div class="bg-asphalt-950 rounded-xl p-5 border border-asphalt-800">
+          <div
+            class="w-11 h-11 rounded-xl bg-flame-500/10 text-flame-400 flex items-center justify-center text-lg mb-3"><i
+              class="fa-solid fa-wrench"></i></div>
+          <span class="text-[10px] font-mono text-flame-400 uppercase font-bold">TAIL SWEEPER</span>
+          <h4 class="font-heading text-2xl text-white mt-1">VIKRAM "TANK" MALHOTRA</h4>
+          <p class="text-xs text-gray-400 font-mono">RE Himalayan 450 &bull; Tech Support</p>
+        </div>
+        <div class="bg-asphalt-950 rounded-xl p-5 border border-asphalt-800">
+          <div
+            class="w-11 h-11 rounded-xl bg-flame-500/10 text-flame-400 flex items-center justify-center text-lg mb-3"><i
+              class="fa-solid fa-video"></i></div>
+          <span class="text-[10px] font-mono text-flame-400 uppercase font-bold">MEDIA & DRONE LEAD</span>
+          <h4 class="font-heading text-2xl text-white mt-1">ROHAN DESAI</h4>
+          <p class="text-xs text-gray-400 font-mono">Triumph Street Triple &bull; 4K Drone</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 1ST TIME JOINER SCREENING FORM (OPTIONAL / TOGGLEABLE PAYMENT) -->
+  <section id="screening" class="py-20 lg:py-28 bg-asphalt-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-flame-500 font-race text-2xl uppercase tracking-widest font-semibold">MEMBERSHIP
+          ONBOARDING</span>
+        <h2 class="font-heading text-4xl sm:text-6xl text-white tracking-wide mt-1">1ST TIME JOINER SCREENING FORM</h2>
+        <div class="w-24 h-1 bg-flame-500 mx-auto mt-2 rounded-full"></div>
+        <p class="text-gray-400 mt-3 text-sm">Your submission is logged to our club database with join date & sent
+          directly to Admins for verification.</p>
+      </div>
+
+      <div class="max-w-4xl mx-auto bg-asphalt-900 rounded-2xl border border-flame-500/50 p-6 sm:p-10 shadow-2xl">
+        <form id="officialScreeningForm" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 uppercase mb-1.5">Full Name <span
+                  class="text-racing-red">*</span></label>
+              <input type="text" id="scFullName" required placeholder="e.g. Mohit Rastogi"
+                class="w-full px-4 py-2.5 rounded-xl bg-asphalt-950 border border-asphalt-700 text-white text-sm focus:border-flame-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 uppercase mb-1.5">City / Location <span
+                  class="text-racing-red">*</span></label>
+              <input type="text" id="scCity" required placeholder="e.g. Lucknow / Kanpur"
+                class="w-full px-4 py-2.5 rounded-xl bg-asphalt-950 border border-asphalt-700 text-white text-sm focus:border-flame-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 uppercase mb-1.5">Profession <span
+                  class="text-racing-red">*</span></label>
+              <input type="text" id="scProfession" required placeholder="e.g. Software Engineer / Entrepreneur"
+                class="w-full px-4 py-2.5 rounded-xl bg-asphalt-950 border border-asphalt-700 text-white text-sm focus:border-flame-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 uppercase mb-1.5">Bike Name & Model <span
+                  class="text-racing-red">*</span></label>
+              <input type="text" id="scBike" required placeholder="e.g. Kawasaki Ninja 400 / Duke 390"
+                class="w-full px-4 py-2.5 rounded-xl bg-asphalt-950 border border-asphalt-700 text-white text-sm focus:border-flame-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 uppercase mb-1.5">Mobile No. (WhatsApp Active)
+                <span class="text-racing-red">*</span></label>
+              <input type="tel" id="scMobile" required placeholder="e.g. +91 9876543210"
+                class="w-full px-4 py-2.5 rounded-xl bg-asphalt-950 border border-asphalt-700 text-white text-sm focus:border-flame-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 uppercase mb-1.5">Instagram Handle <span
+                  class="text-gray-400 font-normal">(Optional)</span></label>
+              <input type="text" id="scInstagram" placeholder="e.g. @rider_velocity"
+                class="w-full px-4 py-2.5 rounded-xl bg-asphalt-950 border border-asphalt-700 text-white text-sm focus:border-flame-500 focus:outline-none">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 uppercase mb-2">Valid 2-Wheeler Driving License?
+                <span class="text-racing-red">*</span></label>
+              <div class="grid grid-cols-2 gap-3">
+                <label
+                  class="flex items-center justify-center gap-2 p-3 rounded-xl bg-asphalt-950 border border-asphalt-700 cursor-pointer text-sm font-semibold">
+                  <input type="radio" name="scLicense" value="Yes" checked class="text-flame-500"> <span
+                    class="text-white">Yes, Valid DL</span>
+                </label>
+                <label
+                  class="flex items-center justify-center gap-2 p-3 rounded-xl bg-asphalt-950 border border-asphalt-700 cursor-pointer text-sm font-semibold">
+                  <input type="radio" name="scLicense" value="No" class="text-flame-500"> <span class="text-gray-400">No
+                    / Learning</span>
+                </label>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 uppercase mb-2">How did you learn about us? <span
+                  class="text-racing-red">*</span></label>
+              <select id="scSource"
+                class="w-full px-4 py-3 rounded-xl bg-asphalt-950 border border-asphalt-700 text-white text-sm">
+                <option value="Instagram / Social Media">Instagram / Social Media</option>
+                <option value="Recommended by Crew Member">Friend / Existing Rider in Group</option>
+                <option value="Spotted Group Ride on Highway">Saw Formation on Highway</option>
+                <option value="WhatsApp Community Invite">WhatsApp Group Forward</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 uppercase mb-2">Participation Preference <span
+                class="text-racing-red">*</span></label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label
+                class="p-3.5 rounded-xl bg-asphalt-950 border border-flame-500/60 cursor-pointer flex items-start gap-3">
+                <input type="radio" name="scInterest" value="Active Crew Rider (Regular Rides)" checked
+                  class="mt-1 text-flame-500">
+                <div><strong class="text-white text-xs block">Active Crew Rider</strong><span
+                    class="text-[11px] text-gray-400">Regular Sunday rides & community activities</span></div>
+              </label>
+              <label
+                class="p-3.5 rounded-xl bg-asphalt-950 border border-asphalt-700 cursor-pointer flex items-start gap-3">
+                <input type="radio" name="scInterest" value="Casual Member (Occasional Meetups)"
+                  class="mt-1 text-flame-500">
+                <div><strong class="text-white text-xs block">Casual Rider</strong><span
+                    class="text-[11px] text-gray-400">Occasional meetups and club chats</span></div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Membership Tier Selector (Shown when payment mode is "optional") -->
+          <div id="membershipTierBlock">
+            <label class="block text-xs font-semibold text-gray-300 uppercase mb-2">Membership Option</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label
+                class="p-3.5 rounded-xl bg-asphalt-950 border border-emerald-500/50 cursor-pointer flex items-start gap-3">
+                <input type="radio" name="scTier" value="standard" checked class="mt-1 text-emerald-500">
+                <div>
+                  <strong class="text-emerald-400 text-xs block">Standard Membership (Free)</strong>
+                  <span class="text-[11px] text-gray-400">Join the crew & Sunday rides with zero fee</span>
+                </div>
+              </label>
+              <label
+                class="p-3.5 rounded-xl bg-asphalt-950 border border-flame-500/50 cursor-pointer flex items-start gap-3">
+                <input type="radio" name="scTier" value="premium" class="mt-1 text-flame-500">
+                <div>
+                  <strong class="text-flame-400 text-xs block">Premium Welcome Kit & Badge (&#8377;499)</strong>
+                  <span class="text-[11px] text-gray-400">Includes embroidered club patch & reflective armband</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Offline Welcome Kit Note (Shown when Premium is selected while QR display is disabled) -->
+          <div id="premiumOfflineNote"
+            class="hidden bg-flame-950/30 border border-flame-500/40 rounded-xl p-4 flex items-start gap-3">
+            <i class="fa-solid fa-circle-info text-flame-400 text-base mt-0.5 flex-shrink-0"></i>
+            <div class="text-xs text-gray-300 leading-relaxed">
+              <strong class="text-flame-400 block mb-0.5">Welcome Kit Selected (&#8377;499) &mdash; Pay Internally After
+                Joining</strong>
+              No online payment is required right now. Your readiness for the &#8377;499 Welcome Kit &amp; Badge will be
+              recorded, and our team will share internal payment details after verifying your application.
+            </div>
+          </div>
+
+          <!-- QR Payment Container (Controlled by CLUB_CONFIG.showQrCode & Admin Payment Mode) -->
+          <div id="qrPaymentContainer"
+            class="hidden bg-asphalt-950 rounded-2xl p-5 sm:p-6 border border-asphalt-700 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-asphalt-800">
+              <div>
+                <span class="text-xs font-mono text-flame-400 uppercase font-bold tracking-wider">OFFICIAL WELCOME KIT &
+                  BADGE FEE</span>
+                <p class="text-sm font-semibold text-white">Velocity Crew Embroidered Patch & Reflective Armband</p>
+              </div>
+              <span
+                class="px-2.5 py-1 rounded bg-flame-500/20 text-flame-400 border border-flame-500/30 text-xs font-bold">&#8377;
+                499 One-Time</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-5 flex flex-col items-center p-4 bg-white rounded-xl text-center shadow-lg">
+                <svg class="w-36 h-36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="100" height="100" fill="white" />
+                  <rect x="5" y="5" width="26" height="26" rx="3" fill="black" />
+                  <rect x="8" y="8" width="20" height="20" rx="2" fill="white" />
+                  <rect x="12" y="12" width="12" height="12" rx="1" fill="#f97316" />
+                  <rect x="69" y="5" width="26" height="26" rx="3" fill="black" />
+                  <rect x="72" y="8" width="20" height="20" rx="2" fill="white" />
+                  <rect x="76" y="12" width="12" height="12" rx="1" fill="#f97316" />
+                  <rect x="5" y="69" width="26" height="26" rx="3" fill="black" />
+                  <rect x="8" y="72" width="20" height="20" rx="2" fill="white" />
+                  <rect x="12" y="76" width="12" height="12" rx="1" fill="#f97316" />
+                  <rect x="38" y="12" width="24" height="8" fill="black" />
+                  <rect x="40" y="38" width="20" height="20" fill="#f97316" />
+                  <rect x="12" y="42" width="18" height="12" fill="black" />
+                  <rect x="70" y="42" width="18" height="12" fill="black" />
+                  <rect x="42" y="72" width="20" height="16" fill="black" />
+                  <rect x="72" y="72" width="18" height="14" fill="#f97316" />
+                </svg>
+                <p class="text-[11px] font-bold text-black mt-2">UPI ID: velocitycrew@upi</p>
+                <button type="button" id="copyUpiBtn"
+                  class="mt-1 text-[11px] text-flame-600 font-bold hover:underline"><i class="fa-regular fa-copy"></i>
+                  Copy UPI ID</button>
+              </div>
+              <div class="md:col-span-7 space-y-3">
+                <p class="text-xs text-gray-300">Scan to pay &#8377;499 and attach your payment screenshot below for
+                  verification.</p>
+                <div
+                  class="border-2 border-dashed border-asphalt-700 hover:border-flame-500 rounded-xl p-4 text-center cursor-pointer bg-asphalt-900 transition"
+                  id="dropArea">
+                  <input type="file" id="paymentScreenshotInput" accept="image/*" class="hidden">
+                  <div id="uploadPlaceholder" class="space-y-1">
+                    <i class="fa-solid fa-cloud-arrow-up text-2xl text-flame-400"></i>
+                    <p class="text-xs font-semibold text-white">Click to Upload Payment Screenshot</p>
+                  </div>
+                  <div id="uploadPreviewBox" class="hidden items-center justify-between gap-3 text-left">
+                    <div class="flex items-center gap-3">
+                      <img id="screenshotThumb" src="" alt="Screenshot"
+                        class="w-12 h-12 rounded object-cover border border-emerald-500">
+                      <div>
+                        <p id="screenshotFileName" class="text-xs font-bold text-white truncate max-w-[160px]">
+                          screenshot.jpg</p>
+                        <span class="text-[10px] text-emerald-400 font-semibold"><i class="fa-solid fa-check"></i>
+                          Attached</span>
+                      </div>
+                    </div>
+                    <button type="button" id="removeScreenshotBtn"
+                      class="text-xs text-racing-red hover:underline font-semibold">Remove</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 space-y-3">
+            <button type="button" id="submitScreeningBtn"
+              class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-flame-500 via-flame-600 to-racing-red hover:from-flame-600 hover:to-racing-crimson text-white font-bold text-sm uppercase tracking-wider shadow-glow-orange flex items-center justify-center gap-2.5 transition transform hover:-translate-y-0.5">
+              <i class="fa-solid fa-motorcycle text-lg"></i>
+              <span>Submit Rider Application</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+            <p class="text-[11px] text-center text-gray-400">
+              <i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i>
+              Submitted securely to our Captains. Verified riders receive the official group invite directly.
+            </p>
+            <div id="screeningSuccessBanner"
+              class="hidden p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/50 text-emerald-300 text-xs flex items-start gap-3">
+              <i class="fa-solid fa-circle-check text-emerald-400 text-lg mt-0.5 flex-shrink-0"></i>
+              <div>
+                <strong class="text-white block text-sm mb-0.5">Application Received! Welcome to the Screening
+                  Queue.</strong>
+                Your rider details have been logged safely. Our Captains review new applications daily and will contact
+                you directly with the official joining link.
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. RULES & SAFETY -->
+  <section id="rules" class="py-20 lg:py-28 bg-asphalt-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-flame-500 font-race text-2xl uppercase tracking-widest font-semibold">CODE OF ASPHALT</span>
+        <h2 class="font-heading text-4xl sm:text-6xl text-white tracking-wide mt-1">RULES & SAFETY DISCIPLINE</h2>
+        <div class="w-24 h-1 bg-flame-500 mx-auto mt-2 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="bg-asphalt-950 rounded-2xl p-6 border-l-4 border-racing-red shadow-xl">
+            <h3 class="font-heading text-2xl text-white flex items-center gap-2"><i
+                class="fa-solid fa-ban text-racing-red"></i> ZERO TOLERANCE POLICY</h3>
+            <ul class="mt-4 space-y-2 text-xs text-gray-300">
+              <li><i class="fa-solid fa-circle-xmark text-racing-red mr-2"></i><strong>No Alcohol or Narcotics:</strong>
+                Immediate expulsion.</li>
+              <li><i class="fa-solid fa-circle-xmark text-racing-red mr-2"></i><strong>No Stunts / Wheelies:</strong>
+                Strictly banned in formation.</li>
+              <li><i class="fa-solid fa-circle-xmark text-racing-red mr-2"></i><strong>No Reckless Overtaking:</strong>
+                Never overtake the Lead Captain.</li>
+            </ul>
+          </div>
+
+          <div class="bg-asphalt-950 rounded-2xl p-6 border border-asphalt-700 shadow-xl">
+            <div class="flex items-center justify-between pb-3 border-b border-asphalt-800">
+              <h3 class="font-bold text-white text-base"><i
+                  class="fa-solid fa-vest-patches text-flame-400 mr-2"></i>Interactive Gear Checker</h3>
+              <span id="gearScoreBadge"
+                class="text-xs font-bold font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">3/5
+                Checked</span>
+            </div>
+            <div class="space-y-2 text-xs mt-4" id="gearChecklist">
+              <label
+                class="flex items-center gap-3 p-2.5 rounded-xl bg-asphalt-900 border border-asphalt-800 cursor-pointer"><input
+                  type="checkbox" checked class="gear-checkbox text-flame-500"><span>ECE / DOT Full-Face
+                  Helmet</span></label>
+              <label
+                class="flex items-center gap-3 p-2.5 rounded-xl bg-asphalt-900 border border-asphalt-800 cursor-pointer"><input
+                  type="checkbox" checked class="gear-checkbox text-flame-500"><span>Riding Jacket (CE Level 2
+                  Armor)</span></label>
+              <label
+                class="flex items-center gap-3 p-2.5 rounded-xl bg-asphalt-900 border border-asphalt-800 cursor-pointer"><input
+                  type="checkbox" checked class="gear-checkbox text-flame-500"><span>Armored Riding
+                  Gloves</span></label>
+              <label
+                class="flex items-center gap-3 p-2.5 rounded-xl bg-asphalt-900 border border-asphalt-800 cursor-pointer"><input
+                  type="checkbox" class="gear-checkbox text-flame-500"><span>Riding Pants / Knee Guards</span></label>
+              <label
+                class="flex items-center gap-3 p-2.5 rounded-xl bg-asphalt-900 border border-asphalt-800 cursor-pointer"><input
+                  type="checkbox" class="gear-checkbox text-flame-500"><span>Over-the-Ankle Riding Boots</span></label>
+            </div>
+            <div id="gearStatusNotice"
+              class="mt-4 p-3 rounded-xl bg-asphalt-900 text-xs text-amber-300 border border-amber-500/30 flex items-center gap-2">
+              <i class="fa-solid fa-triangle-exclamation"></i><span>Check all 5 items before Sunday flag-off.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-asphalt-950 rounded-2xl p-6 border border-asphalt-700 shadow-xl">
+          <h3 class="font-heading text-2xl text-white pb-3 border-b border-asphalt-800 mb-4">FORMATION HAND SIGNALS</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="handSignalsGrid"></div>
+          <div class="mt-4 p-4 rounded-xl bg-asphalt-900 border border-flame-500/40 text-xs">
+            <div class="flex items-center gap-2 text-flame-400 font-bold"><i class="fa-solid fa-circle-check"></i><span
+                id="signalDetailTitle">Left Turn</span></div>
+            <p id="signalDetailDesc" class="text-gray-300 mt-1">Left arm extended straight out, palm facing downward.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. GALLERY (6 CARDS, 3 PICS PER SLIDE) -->
+  <section id="gallery" class="py-20 lg:py-28 bg-asphalt-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="text-flame-500 font-race text-2xl uppercase tracking-widest font-semibold">MOMENTS IN
+            MOTION</span>
+          <h2 class="font-heading text-4xl sm:text-6xl text-white tracking-wide mt-1">CREW PHOTO GALLERY</h2>
+          <div class="w-20 h-1 bg-flame-500 mt-2 rounded-full"></div>
+          <p class="text-gray-400 text-sm mt-3">Use the arrows on each album card to browse 3+ photos per ride moment.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            class="gallery-filter-btn active px-3.5 py-1.5 rounded-lg bg-flame-500 text-white font-semibold text-xs"
+            data-cat="all">All Albums</button>
+          <button class="gallery-filter-btn px-3.5 py-1.5 rounded-lg bg-asphalt-800 text-gray-300 font-semibold text-xs"
+            data-cat="bikes">Machines</button>
+          <button class="gallery-filter-btn px-3.5 py-1.5 rounded-lg bg-asphalt-800 text-gray-300 font-semibold text-xs"
+            data-cat="formation">Formations</button>
+          <button class="gallery-filter-btn px-3.5 py-1.5 rounded-lg bg-asphalt-800 text-gray-300 font-semibold text-xs"
+            data-cat="pitstop">Pitstops</button>
+        </div>
+      </div>
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Official Instagram CTA Button (Official Instagram Gradient) -->
+      <div class="mt-12 text-center">
+        <a id="galleryInstagramBtn" href="https://www.instagram.com/velocitycrew/" target="_blank"
+          rel="noopener noreferrer"
+          style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);"
+          class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-xl hover:opacity-95 transition transform hover:-translate-y-0.5">
+          <i class="fa-brands fa-instagram text-lg"></i>
+          <span>See All Ride Reels &amp; Event Photos on Instagram</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+        </a>
+      </div>
+
+      <!-- Embedded Instagram Ride Reels (Rendered dynamically from CLUB_CONFIG.instagramReels) -->
+      <div class="mt-14 pt-12 border-t border-asphalt-800/80">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="font-race text-xl uppercase tracking-widest font-semibold"
+            style="background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            WATCH ON SITE
+          </span>
+          <h3 class="font-heading text-3xl sm:text-4xl text-white tracking-wide mt-1">FEATURED INSTAGRAM RIDE REELS</h3>
+          <p class="text-xs sm:text-sm text-gray-400 mt-1">Watch our latest highway runs, meetups, and event highlights
+            right here.</p>
+        </div>
+        <div id="instagramReelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. MERCHANDISE (AI IMAGES, 3 PICS EACH, COMING SOON) -->
+  <section id="merch" class="py-20 lg:py-28 bg-asphalt-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-flame-500 font-race text-2xl uppercase tracking-widest font-semibold">CLUB GEAR &
+          APPAREL</span>
+        <h2 class="font-heading text-4xl sm:text-6xl text-white tracking-wide mt-1">VELOCITY CREW MERCHANDISE</h2>
+        <div class="w-24 h-1 bg-flame-500 mx-auto mt-2 rounded-full"></div>
+        <p class="text-gray-400 mt-3 text-sm sm:text-base">Preview our upcoming official gear collection (3 views per
+          item). Handover at Fun Mall Sunday Ride Meetup — Launching Soon!</p>
+      </div>
+      <div id="merchGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- 11. SPONSORS (COMING SOON + COLLABORATION EMAIL) -->
+  <section id="sponsors" class="py-20 bg-asphalt-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div>
+          <span class="text-flame-500 font-race text-2xl uppercase tracking-widest font-semibold">ALLIES & BRAND
+            PARTNERS</span>
+          <h2 class="font-heading text-4xl sm:text-6xl text-white tracking-wide mt-1">OFFICIAL SPONSORS &mdash; COMING
+            SOON</h2>
+          <div class="w-20 h-1 bg-flame-500 mt-2 rounded-full"></div>
+          <p class="text-gray-400 text-sm mt-3 max-w-xl">Official brand partnerships for the 2026&ndash;2027 riding
+            season are opening soon.</p>
+        </div>
+      </div>
+
+      <div id="sponsorsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8"></div>
+
+      <!-- Sponsor Collaboration Email Banner -->
+      <div
+        class="bg-asphalt-900 border border-flame-500/40 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4 text-center md:text-left">
+          <div
+            class="w-12 h-12 rounded-xl bg-flame-500/15 text-flame-400 flex items-center justify-center text-xl flex-shrink-0">
+            <i class="fa-solid fa-envelope-open-text"></i>
+          </div>
+          <div>
+            <h3 class="text-white font-bold text-base">Partner or Sponsor Collaboration Inquiries</h3>
+            <p class="text-xs text-gray-400 mt-0.5">For brand sponsorships, ride pitstop collaborations, or gear
+              partnerships, email our management team directly.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a id="sponsorCollabEmail" href="mailto:sponsors@velocitycrew.in"
+            class="px-4 py-2.5 rounded-xl bg-flame-500 hover:bg-flame-600 text-white font-bold text-xs tracking-wide transition">
+            sponsors@velocitycrew.in
+          </a>
+          <button id="copySponsorEmailBtn"
+            class="px-3 py-2.5 rounded-xl bg-asphalt-800 hover:bg-asphalt-700 text-gray-300 text-xs font-semibold border border-asphalt-700">
+            <i class="fa-regular fa-copy mr-1"></i> Copy
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. CONTACT -->
+  <section id="contact" class="py-20 lg:py-28 bg-asphalt-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-flame-500 font-race text-2xl uppercase tracking-widest font-semibold">GET IN TOUCH</span>
+        <h2 class="font-heading text-4xl sm:text-6xl text-white tracking-wide mt-1">CONNECT WITH VELOCITY CREW</h2>
+        <div class="w-24 h-1 bg-flame-500 mx-auto mt-2 rounded-full"></div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-asphalt-950 rounded-2xl p-5 border border-flame-500/40 flex items-center gap-4">
+            <div
+              class="w-11 h-11 rounded-xl bg-flame-500/15 text-flame-400 flex items-center justify-center text-lg flex-shrink-0">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <div>
+              <span class="text-[10px] font-mono text-flame-400 uppercase font-bold">Founder & Leader</span>
+              <h4 class="text-base font-bold text-white">Syed Anas</h4>
+              <p class="text-xs text-gray-400">Rides, routes & club leadership</p>
+            </div>
+          </div>
+
+          <div class="bg-asphalt-950 rounded-2xl p-5 border border-cyan-500/40 flex items-center gap-4">
+            <div
+              class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-lg flex-shrink-0">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <div>
+              <span class="text-[10px] font-mono text-cyan-400 uppercase font-bold">Group Admin</span>
+              <h4 class="text-base font-bold text-white">Bharat Mandhiyani</h4>
+              <p class="text-xs text-gray-400">Member verification & ride logistics</p>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 bg-asphalt-950 rounded-2xl p-6 sm:p-8 border border-asphalt-800 shadow-xl">
+          <h3 class="font-heading text-2xl text-white mb-4">SEND AN OFFICIAL INQUIRY</h3>
+          <form id="contactForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" id="cntName" required placeholder="Your Name"
+                class="w-full px-4 py-2.5 rounded-xl bg-asphalt-900 border border-asphalt-700 text-white text-sm">
+              <input type="tel" id="cntPhone" required placeholder="WhatsApp / Phone"
+                class="w-full px-4 py-2.5 rounded-xl bg-asphalt-900 border border-asphalt-700 text-white text-sm">
+            </div>
+            <input type="text" id="cntSubject" required placeholder="Subject"
+              class="w-full px-4 py-2.5 rounded-xl bg-asphalt-900 border border-asphalt-700 text-white text-sm">
+            <textarea id="cntMessage" rows="3" required placeholder="Your Message..."
+              class="w-full px-4 py-2.5 rounded-xl bg-asphalt-900 border border-asphalt-700 text-white text-sm"></textarea>
+            <button type="submit"
+              class="w-full py-3.5 rounded-xl bg-gradient-to-r from-flame-500 to-racing-red hover:from-flame-600 hover:to-racing-crimson text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Submit Official Inquiry</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <!-- ========================================================================= -->
+  <!-- FOOTER (4-COLUMN WITH EMERGENCY HOTLINE: POLICE, AMBULANCE & CREW SOS)   -->
+  <!-- ========================================================================= -->
+  <footer class="bg-asphalt-950 text-gray-400 text-xs border-t border-asphalt-800 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- COL 1: BRAND & LEADERSHIP -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <img src="assets/images/logo.webp" alt="Velocity Crew Logo"
+              class="w-10 h-10 sm:w-11 sm:h-11 flex-shrink-0 rounded-xl object-contain bg-asphalt-950/60 p-0.5 border border-flame-500/40 shadow-glow-orange group-hover:scale-105 transition transform">
+            <span class="font-heading text-2xl tracking-wider text-white">VELOCITY CREW</span>
+          </div>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            The brotherhood of asphalt. Connecting motorcycle riders with disciplined road culture, verified safety
+            screening, and unforgettable tours.
+          </p>
+          <p class="text-[11px] text-flame-400 font-mono">
+            Founder: Syed Anas &bull; Admin: Bharat Mandhiyani
+          </p>
+          <p class="text-[11px] text-gray-400">
+            Sponsors: <a href="mailto:sponsors@velocitycrew.in"
+              class="text-flame-400 hover:underline">sponsors@velocitycrew.in</a>
+          </p>
+        </div>
+
+        <!-- COL 2: QUICK NAVIGATION -->
+        <div>
+          <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-3">Quick Navigation</h4>
+          <ul class="space-y-1.5">
+            <li><a href="#about" class="hover:text-flame-400 transition">About the Brotherhood</a></li>
+            <li><a href="#rides" class="hover:text-flame-400 transition">Upcoming Sunday Rides</a></li>
+            <li><a href="#calendar" class="hover:text-flame-400 transition">Monthly Ride Calendar</a></li>
+            <li><a href="#history" class="hover:text-flame-400 transition">Past Ride History</a></li>
+            <li><a href="#team" class="hover:text-flame-400 transition">Meet Captains & Marshals</a></li>
+            <li><a href="#rules" class="hover:text-flame-400 transition">Rules & Gear Code</a></li>
+          </ul>
+        </div>
+
+        <!-- COL 3: MEMBERSHIP & CONTACT -->
+        <div>
+          <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-3">Membership & Contact</h4>
+          <ul class="space-y-1.5">
+            <li><a href="#screening" class="text-flame-400 font-bold hover:underline">1st Time Joiner Screening</a></li>
+            <li><a href="javascript:void(0)" onclick="openQuickMsgModal()"
+                class="hover:text-emerald-400 transition">Quick Msg to Admin</a></li>
+            <li><a href="#merch" class="hover:text-flame-400 transition">Official Merch (Coming Soon)</a></li>
+            <li><a href="#sponsors" class="hover:text-flame-400 transition">Partner Brands & Collabs</a></li>
+            <li><a href="#contact" class="hover:text-flame-400 transition">Contact & Inquiries</a></li>
+          </ul>
+        </div>
+
+        <!-- COL 4: EMERGENCY HOTLINE (TAP TO CALL ON MOBILE) -->
+        <div class="space-y-3">
+          <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-kit-medical text-racing-red"></i> Emergency Hotline
+          </h4>
+          <div class="p-3.5 rounded-xl bg-asphalt-900 border border-asphalt-800 space-y-1.5">
+            <p class="text-[11px] text-gray-300 flex justify-between">
+              <span>National Emergency:</span>
+              <a href="tel:112" class="text-white font-bold hover:text-flame-400">112</a>
+            </p>
+            <p class="text-[11px] text-gray-300 flex justify-between">
+              <span>Police Helpline:</span>
+              <a href="tel:100" class="text-white font-bold hover:text-flame-400">100</a>
+            </p>
+            <p class="text-[11px] text-gray-300 flex justify-between">
+              <span>Ambulance:</span>
+              <a href="tel:108" class="text-racing-red font-bold hover:underline">108</a>
+            </p>
+            <p class="text-[11px] text-gray-300 flex justify-between pt-1 border-t border-asphalt-800">
+              <span>Crew SOS Sweeper:</span>
+              <a href="tel:+919876543210" class="text-flame-400 font-bold hover:underline">+91 98765 43210</a>
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-1">
+            <a id="footerInstagramLink" href="https://www.instagram.com/velocitycrew/" target="_blank"
+              rel="noopener noreferrer" aria-label="Instagram"
+              style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);"
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-white text-xs font-bold hover:opacity-90 transition">
+              <i class="fa-brands fa-instagram text-sm"></i> Follow on Instagram
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div
+        class="mt-12 pt-6 border-t border-asphalt-800/80 flex flex-col sm:flex-row items-center justify-between text-gray-400 text-[11px] gap-3">
+        <p>&copy; 2026 Velocity Crew Biker Community. All Rights Reserved. Built for Passionate Riders.</p>
+        <p class="font-mono text-gray-400">
+          Built by <span class="text-flame-400 font-bold">Web &amp; Bot Co.</span>
+        </p>
+        <p class="font-mono text-gray-400">Mobile-First &bull; Verified Safety &bull; 100% Brotherhood</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING INQUIRY & BACK TO TOP -->
+  <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3">
+    <button id="backToTopBtn" aria-label="Back to Top"
+      class="hidden w-11 h-11 rounded-full bg-asphalt-800 text-flame-400 border border-flame-500/30 shadow-xl flex items-center justify-center"><i
+        class="fa-solid fa-arrow-up"></i></button>
+    <button id="floatingInquiryBtn" title="Send Official Inquiry" aria-label="Send Official Inquiry"
+      class="w-12 h-12 rounded-full bg-gradient-to-r from-flame-500 to-racing-red hover:from-flame-600 hover:to-racing-crimson text-white font-bold shadow-glow-orange flex items-center justify-center border border-flame-400/40 transition transform hover:scale-105">
+      <i class="fa-solid fa-comment-dots text-xl"></i>
+    </button>
+  </div>
+
+  <!-- MODAL: DIRECT MESSAGE / OFFICIAL INQUIRY TO ADMIN (LOGGED TO GOOGLE SHEETS) -->
+  <div id="quickMsgModal"
+    class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-asphalt-900 border border-flame-500/50 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+      <button id="closeQuickMsgModalBtn" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg"><i
+          class="fa-solid fa-xmark"></i></button>
+      <h3 class="text-xl font-bold text-white mb-1">Send Official Message to Admin</h3>
+      <p class="text-xs text-gray-400 mb-4">Your inquiry is logged securely for Syed Anas or Bharat Mandhiyani.
+        We&rsquo;ll reach out to you directly.</p>
+      <form id="quickMsgForm" class="space-y-3">
+        <input type="text" id="qmName" required placeholder="Your Name *"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt-950 border border-asphalt-700 text-white text-sm">
+        <input type="text" id="qmBike" required placeholder="Bike Name / Model *"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt-950 border border-asphalt-700 text-white text-sm">
+        <input type="tel" id="qmPhone" required placeholder="Mobile No. / WhatsApp *"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt-950 border border-asphalt-700 text-white text-sm">
+        <textarea id="qmMessage" rows="3" required placeholder="Your Message *"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt-950 border border-asphalt-700 text-white text-sm"></textarea>
+        <select id="qmAdmin"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt-950 border border-asphalt-700 text-white text-xs">
+          <option value="anas">Syed Anas (Founder &amp; Group Leader)</option>
+          <option value="bharat">Bharat Mandhiyani (Group Admin)</option>
+        </select>
+        <button type="submit"
+          class="w-full py-3 bg-gradient-to-r from-flame-500 to-racing-red hover:from-flame-600 hover:to-racing-crimson text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-paper-plane"></i> Submit Message to Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN LOGIN -->
+  <div id="adminLoginModal"
+    class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-asphalt-900 border border-flame-500/60 rounded-2xl max-w-sm w-full p-6 shadow-2xl relative">
+      <button id="closeAdminLoginModalBtn" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg"><i
+          class="fa-solid fa-xmark"></i></button>
+      <div class="text-center mb-5">
+        <div
+          class="w-12 h-12 rounded-xl bg-flame-500/20 text-flame-400 flex items-center justify-center text-2xl mx-auto mb-2">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white">Velocity Admin Login</h3>
+      </div>
+      <form id="adminLoginForm" class="space-y-4">
+        <input type="text" id="adminUserId" required placeholder="Admin ID"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt-950 border border-asphalt-700 text-white text-sm">
+        <input type="password" id="adminPassword" required placeholder="Password"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-asphalt-950 border border-asphalt-700 text-white text-sm">
+        <div id="loginErrorMsg" class="hidden text-xs text-racing-red bg-racing-red/10 p-2 rounded-lg text-center">
+          Invalid Admin ID or Password.</div>
+        <button type="submit"
+          class="w-full py-3 bg-flame-500 hover:bg-flame-600 text-white font-bold text-xs uppercase rounded-xl">Authenticate</button>
+        <!-- <p class="text-[10px] text-gray-400 text-center font-mono">Default: ID <strong
+            class="text-flame-400">admin</strong> &bull; Pass <strong class="text-flame-400">velocity@2026</strong></p> -->
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN PORTAL (POST RIDES + WHATSAPP GROUP SHARE + PAYMENT TOGGLE) -->
+  <div id="adminDataModal"
+    class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div
+      class="bg-asphalt-900 border border-flame-500/60 rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button id="closeAdminModalBtn" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg"><i
+          class="fa-solid fa-xmark"></i></button>
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-asphalt-800">
+        <div>
+          <h3 class="text-xl font-bold text-white">Velocity Crew Admin Portal</h3>
+          <p class="text-xs text-emerald-400 font-mono">Authenticated Session</p>
+        </div>
+        <button id="adminLogoutBtn"
+          class="px-3 py-1.5 rounded-lg bg-asphalt-800 hover:bg-racing-red text-gray-300 hover:text-white text-xs font-semibold">Logout</button>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Payment Toggle Setting -->
+        <div
+          class="bg-asphalt-950 p-4 rounded-xl border border-asphalt-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h4 class="text-xs font-mono text-flame-400 uppercase font-bold">Screening Form Kit Payment Setting</h4>
+            <p class="text-[11px] text-gray-400">Disable fee completely, make it optional, or require ₹499 kit payment.
+            </p>
+          </div>
+          <select id="adminPaymentModeSelect"
+            class="px-3 py-2 rounded-lg bg-asphalt-900 border border-asphalt-700 text-white text-xs font-semibold">
+            <option value="optional">Optional (Free OR ₹499 Kit)</option>
+            <option value="disabled">Disabled (100% Free Join)</option>
+            <option value="required">Required (Always Show QR)</option>
+          </select>
+        </div>
+
+        <!-- Post New Ride -->
+        <div class="bg-asphalt-950 p-4 rounded-xl border border-asphalt-800">
+          <h4 class="text-xs font-mono text-flame-400 uppercase font-bold mb-3"><i
+              class="fa-solid fa-plus-circle mr-1"></i> Post New Ride (Website + WhatsApp Group)</h4>
+          <form id="newRideForm" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[10px] text-gray-400 uppercase mb-1">Ride Title *</label>
+                <input type="text" id="nrTitle" required placeholder="e.g. Sponsor Ride – UP Darshan Park"
+                  class="w-full px-3 py-2 rounded-lg bg-asphalt-900 border border-asphalt-700 text-white text-xs">
+              </div>
+              <div>
+                <label class="block text-[10px] text-gray-400 uppercase mb-1">Category *</label>
+                <select id="nrCategory"
+                  class="w-full px-3 py-2 rounded-lg bg-asphalt-900 border border-asphalt-700 text-white text-xs">
+                  <option value="Sunday Ride">Sunday Ride</option>
+                  <option value="Breakfast Run">Breakfast Run</option>
+                  <option value="Expedition">Expedition</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-gray-400 uppercase mb-1">Select Ride Date *</label>
+                <input type="date" id="nrDate" required
+                  class="w-full px-3 py-2 rounded-lg bg-asphalt-900 border border-asphalt-700 text-white text-xs [color-scheme:dark]">
+              </div>
+              <div>
+                <label class="block text-[10px] text-gray-400 uppercase mb-1">Distance *</label>
+                <input type="text" id="nrDistance" required placeholder="e.g. 40 KM"
+                  class="w-full px-3 py-2 rounded-lg bg-asphalt-900 border border-asphalt-700 text-white text-xs">
+              </div>
+              <div>
+                <label class="block text-[10px] text-gray-400 uppercase mb-1">Meetup Time *</label>
+                <input type="time" id="nrMeetupTime" required value="06:15"
+                  class="w-full px-3 py-2 rounded-lg bg-asphalt-900 border border-asphalt-700 text-white text-xs [color-scheme:dark]">
+              </div>
+              <div>
+                <label class="block text-[10px] text-gray-400 uppercase mb-1">Flag-Off Time *</label>
+                <input type="time" id="nrFlagOffTime" required value="06:30"
+                  class="w-full px-3 py-2 rounded-lg bg-asphalt-900 border border-asphalt-700 text-white text-xs [color-scheme:dark]">
+              </div>
+              <div>
+                <label class="block text-[10px] text-gray-400 uppercase mb-1">Meetup / Staging Point *</label>
+                <input type="text" id="nrStaging" required placeholder="e.g. Fun Mall"
+                  class="w-full px-3 py-2 rounded-lg bg-asphalt-900 border border-asphalt-700 text-white text-xs">
+              </div>
+              <div>
+                <label class="block text-[10px] text-gray-400 uppercase mb-1">Lead Captain *</label>
+                <input type="text" id="nrCaptain" required placeholder="e.g. Al Hasan"
+                  class="w-full px-3 py-2 rounded-lg bg-asphalt-900 border border-asphalt-700 text-white text-xs">
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] text-gray-400 uppercase mb-1">Route *</label>
+              <input type="text" id="nrRoute" required placeholder="e.g. Fun Mall → Rumi Gate → UP Darshan Park"
+                class="w-full px-3 py-2 rounded-lg bg-asphalt-900 border border-asphalt-700 text-white text-xs">
+            </div>
+            <label class="flex items-center gap-2 text-xs text-emerald-400 cursor-pointer">
+              <input type="checkbox" id="nrShareWhatsapp" checked class="text-emerald-500">
+              <span>Also open WhatsApp to post announcement with website link in Group</span>
+            </label>
+            <button type="submit"
+              class="w-full py-2.5 bg-flame-500 hover:bg-flame-600 text-white text-xs font-bold rounded-lg uppercase tracking-wider">Publish
+              Ride</button>
+          </form>
+        </div>
+
+        <!-- Manage Rides -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-mono text-gray-400 uppercase font-bold">Active Upcoming Rides</h4>
+            <button id="resetRidesBtn" class="text-[11px] text-racing-red hover:underline">Reset Default</button>
+          </div>
+          <div id="adminRidesList" class="space-y-2 max-h-48 overflow-y-auto pr-1 text-xs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GALLERY LIGHTBOX WITH 3-PHOTO NAVIGATION -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/95 flex items-center justify-center p-4">
+    <button id="closeLightboxBtn" class="absolute top-5 right-5 text-gray-400 hover:text-white text-2xl z-10"><i
+        class="fa-solid fa-xmark"></i></button>
+    <button id="lightboxPrevBtn"
+      class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-asphalt-800 hover:bg-flame-500 text-white flex items-center justify-center"><i
+        class="fa-solid fa-chevron-left"></i></button>
+    <button id="lightboxNextBtn"
+      class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-asphalt-800 hover:bg-flame-500 text-white flex items-center justify-center"><i
+        class="fa-solid fa-chevron-right"></i></button>
+    <div class="max-w-4xl w-full text-center">
+      <img id="lightboxImage" src="" alt="Gallery Preview"
+        class="max-h-[80vh] mx-auto rounded-xl border border-asphalt-700 object-contain shadow-2xl">
+      <p id="lightboxCaption" class="mt-3 text-sm text-gray-300 font-medium"></p>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast"
+    class="fixed top-24 right-5 z-50 hidden bg-asphalt-900 border border-flame-500 text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+    <span id="toastMessage">Done!</span>
+  </div>
+
+  <!-- MODULAR JAVASCRIPT FILES -->
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
