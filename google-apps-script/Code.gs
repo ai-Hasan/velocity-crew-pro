@@ -3,8 +3,9 @@
  * VELOCITY CREW - GOOGLE APPS SCRIPT BACKEND (Code.gs)
  * ============================================================================
  * Paste this entire file into Extensions > Apps Script inside your Google Sheet.
- * After pasting, click: Deploy > Manage deployments > Edit (pencil icon)
- * > Version: New version > Deploy.
+ * After pasting, click:
+ *   Deploy > Manage deployments > Edit (pencil icon)
+ *   > Version: New version > Who has access: Anyone > Deploy.
  *
  * Automatically creates 4 tabs:
  *   1. "Joiners"   -> 1st Time Joiner Screening applications & payment intent
@@ -66,7 +67,7 @@ function setupSheets() {
 function doGet(e) {
   setupSheets();
   const action =
-    e && e.parameter && e.parameter.action ? e.parameter.action : "getRides";
+    e && e.parameter && e.parameter.action ? e.parameter.action : "ping";
   const ss = SpreadsheetApp.getActiveSpreadsheet();
 
   if (action === "getRides") {
@@ -94,7 +95,11 @@ function doGet(e) {
   }
 
   return ContentService.createTextOutput(
-    JSON.stringify({ status: "ok" }),
+    JSON.stringify({
+      status: "ok",
+      message: "Velocity Crew Sheet API is live",
+      tabs: ["Joiners", "Inquiries", "Rides", "RSVPs"],
+    }),
   ).setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -105,7 +110,13 @@ function doPost(e) {
   try {
     setupSheets();
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const payload = JSON.parse(e.postData.contents);
+
+    // Parse payload reliably whether sent as raw JSON text or form parameter
+    const raw =
+      (e && e.postData && e.postData.contents) ||
+      (e && e.parameter && e.parameter.payload) ||
+      "{}";
+    const payload = JSON.parse(raw);
     const now = new Date();
 
     // 1. Log 1st Time Joiner Screening Application
@@ -178,8 +189,6 @@ function doPost(e) {
         }
       }
 
-      // If it was a default ride not yet present in the Rides tab, insert it now
-      // so future +1 and -1 updates track cleanly in the Rides tab too.
       if (!found) {
         ridesSheet.appendRow([
           payload.rideId,
@@ -195,7 +204,6 @@ function doPost(e) {
         ]);
       }
 
-      // Log exact action ("Confirmed (+1)" or "Cancelled (-1)") in RSVPs tab
       const actionLabel =
         payload.actionType || (delta < 0 ? "Cancelled (-1)" : "Confirmed (+1)");
       ss.getSheetByName("RSVPs").appendRow([
@@ -220,7 +228,11 @@ function doPost(e) {
     }
 
     return ContentService.createTextOutput(
-      JSON.stringify({ status: "success" }),
+      JSON.stringify({ status: "success", action: payload.action || "none" }),
+    ).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(
+      JSON.stringify({ status: "error", message: String(err) }),
     ).setMimeType(ContentService.MimeType.JSON);
   } finally {
     lock.releaseLock();

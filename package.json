@@ -1,0 +1,22 @@
+{
+  "name": "velocity-crew-pro",
+  "version": "1.0.0",
+  "description": "A modular, mobile-first, dark-themed motorcycle club web application built with **HTML5**, **Tailwind CSS**, and **Vanilla JavaScript**, featuring **Google Sheets + Apps Script** cloud persistence and **WhatsApp Click-to-Chat** workflows.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ai-Hasan/velocity-crew-pro.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ai-Hasan/velocity-crew-pro/issues"
+  },
+  "homepage": "https://github.com/ai-Hasan/velocity-crew-pro#readme",
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}
